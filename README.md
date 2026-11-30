@@ -751,20 +751,59 @@ Most pages of the project achieve a Lighthouse accessibility, performance and be
 
 ## Design Choice
 
-......
+The design choices made throughout this project were intended to create a clean, modern, and professional aesthetic that aligns with the purpose of the web application. A consistent colour palette, typography, and spacing system were used to establish a strong visual identity while maintaining readability and ease of use. The interface was designed to minimise unnecessary visual clutter, allowing users to focus on the application's core functionality.
 
 ## Colour Palette
 
-......
+![Colour Palette](/images/colour_palette/colour_palette_image.png)
+
+The colour palette I selected is to reflect a fresh and relevant visual identity for the business. This helps establish a consistant theme throughout the website.
+
+### WebAIM Colour Contrast Accessibility
+
+I used the WebAIM Colour Contrast Checker to assess. the contrast between the main colours I used for this project: #405E40 Hunter Green, #B25C6F Rosewood, and #FFFFFF White. I tested each colour contrast to ensure I know not to combine any that don't meet the standards for accessability.
+
+These checks help ensure that users, including those with visual impairments or colour vision deficiencies, can navigate and understand the website more easily. The results were used to inform my colour choices and maintain a consistent design without compromising readability.
+
+![White and green](/images/tests/webaim_colour_contrast_images/white_and_green.png)
+
+The contrast between the white and green pass all the criterias for accessability.
+
+![White and pink](/images/tests/webaim_colour_contrast_images/pink_and_white.png)
+
+This contrast mainly passed but did failed the WCAG AAA. This shouldn't be too much of an issue when combining these two colour together.
+
+![Green and pink](/images/tests/webaim_colour_contrast_images/green_and_pink.png)
+
+These two colour combinations completely failed, but I wouldn't combine these colours together anyway because they don't work well together aethestically.
 
 ## Typography
 
-......
+For the typography I have chosen to use GoogleFont's DM Serif Text https://fonts.google.com/specimen/DM+Serif+Text?preview.script=Latn&preview.layout=grid 
+
+As a backup, incase the GoogleFont fails to load, the font with default to monospace.
 
 # Technologies used 
 [Return to table of Contents](#table-of-contents)
 
-......
+- HTML, Structure of the website.
+- CSS, Styling and layout.
+- Javascript, interactivity.
+- Git, version control.
+- GitHub, Code hosting and project management.
+- W3C, Markup and CSS validator.
+- JSLint, Javascript validator.
+- Jest, Javascript testing.
+- DevTools, Inspect and Lighthouse.
+- WebAIM, Colour contrast checker.
+- GoogleFonts, Custom Fonts.
+- Python, Backend functionality and application logic.
+- Heroku, Deploy and host the website online.
+- Bootstrap, CSS framework.
+- Django, Python framework and built-in testing.
+- Neon, cloud-hosted PostgreSQL database
+- WhiteNoise, Static file serving.
+- Gunicorn, WSGI application server for Django
 
 # Database Schema
 
