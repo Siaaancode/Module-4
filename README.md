@@ -807,7 +807,11 @@ As a backup, incase the GoogleFont fails to load, the font with default to monos
 
 # Database Schema
 
-......
+This project uses a relational database to store and manage user accounts, products, categories, orders, payments and shopping baskets. The database is managed by Django's Object-Relational Mapper (ORM), which allows the application to create, retrieve, update and manage records using Python models.
+
+The database consists of eight main entities: User, Category, Product, Basket, Order, Basket_Item, Order_Item and Payment. These entities are connected through relationships that help organise and manage the information stored within the database. Each entity has a specific purpose, allowing the application to manage customer accounts, product information, stock levels, shopping baskets and customer orders.
+
+The relationships between these entities ensure that data can be linked and retrieved efficiently, supporting the overall functionality of the e-commerce website. This structure also allows the application to process customer purchases securely through Stripe while maintaining accurate order and payment records.
 
 # Django Templates
 
