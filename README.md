@@ -805,6 +805,40 @@ As a backup, incase the GoogleFont fails to load, the font with default to monos
 - WhiteNoise, Static file serving.
 - Gunicorn, WSGI application server for Django
 
+
+## Bootstrap used elements
+
+## Whitenoise purpose
+
+Whitenoise is python package that allows the Django application to serve static files when the website is deployed to a production hosting platform.
+
+This is useful because when a website is deployed with debug=FALSE, Django doesn't serve static files in the same way. Whitenoise is the solution by allowing the Django application to serve those files in production without needing a separate static file server.
+
+With my project I will be specifically using it for the CSS stylesheet, Javascript file and images.
+
+An example of the flow of this:
+
+1. Django loads the website
+
+2. Whitenoise delivers the CSS stylesheet, Javascript and other static assets
+
+3. The browser applies them 
+
+## Gunicorn purpose
+
+Gunicorn is a production web server that allows the Django application to run on a live hosting platform. It essentially sits between the hosting platform and the Django application, receiving requests and passing them to Django to process.
+
+An example of the flow of this:
+
+1. Vistor visits the website
+
+2. Gunicorn receives and manages the incoming web requests
+
+3. Django application processes the requests, accesses the database and generates the responses
+
+4. The response is then returned to the visitor
+
+
 # Database Schema
 
 This project uses a relational database to store and manage user accounts, products, categories, orders, payments and shopping baskets. The database is managed by Django's Object-Relational Mapper (ORM), which allows the application to create, retrieve, update and manage records using Python models.
