@@ -1,6 +1,13 @@
 /* Import Googlefonts */
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap');
+
 /* Base html styles */
+
+/* Body */
+body {
+    font-family: 'DM Serif Text', serif;
+}
 
 /* Navigation bar */
 /* Logos */
@@ -28,8 +35,20 @@
     color: black;
 }
 
-/* Footer */
+/* Secondary navigation */
 
+#secondary-navigation {
+    padding: 20px;
+}
+#secondary-navigation,
+.secondary-nav-link {
+    background-color: #405E40;
+    color: white;
+    gap: 10px;
+    text-decoration: none;
+}
+
+/* Footer */
 #footer-container,
 #footer-container a {
     background-color: white;
@@ -38,11 +57,16 @@
 }
 
 
+
+
 /* Media query: Tablets and larger (768px and up) */
 @media screen and (min-width: 768px) {
 
     #navbar-links {
         flex-direction: row;
+    }
+    #secondary-navigation {
+        gap: 50px;
     }
 
 }
@@ -52,6 +76,9 @@
 
     .form-control {
         width: 400px;
+    }
+    #secondary-navigation {
+        gap: 150px;
     }
 
 }
