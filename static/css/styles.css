@@ -1,7 +1,61 @@
 /* Import Googlefonts */
 
 /* Base html styles */
-#logo {
+
+/* Logos */
+#main-logo {
     height: 90px;
     width: 150px;
+}
+#hamburger-logo {
+    height: 100px;
+    width: 140px;
+}
+
+.navbar,
+.form-control,
+.btn-solid {
+    background-color: white;
+}
+
+.navbar-toggler-icon,
+.btn-close {
+    color: black;
+
+}
+
+#navbarDrawer {
+    background-color: white;
+}
+
+.nav-link {
+    color: black;
+}
+
+
+/* Media query: Tablets and larger (768px and up) */
+@media screen and (min-width: 768px) {
+
+    #navbar-links {
+        flex-direction: row;
+    }
+
+}
+
+/*Media query: Laptops and larger (992px and up)*/
+@media screen and (min-width: 992px) {
+
+    .form-control {
+        width: 400px;
+    }
+
+}
+
+/*Media query: Desktop and larger (1200px and up)*/
+@media screen and (min-width: 1200px) {
+
+    .form-control {
+        width: 800px;
+    }
+
 }

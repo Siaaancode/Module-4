@@ -21,32 +21,37 @@
 <body>
     <!-- Navbar -->
     <header>
+        <!-- Navbar logo -->
         <nav class="navbar md:navbar-expand bg-1">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img id="logo" src="{% static 'images/purrfect_plants_logo.png' %}" alt="logo"></a>
-                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    <img id="main-logo" src="{% static 'images/purrfect_plants_logo.png' %}" alt="logo"></a>
+                <button class="btn-icon navbar-toggler order-last" type="button" data-bs-toggle="drawer"
                     data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon" aria-hidden="true"></span>
                 </button>
 
-                <form class="hstack gap-2" role="search">
+                <!-- Search bar -->
+                <form class="d-flex align-items-center flex-grow-1 gap-2" role="search">
                     <input class="form-control" type="search" placeholder="Search" aria-label="Search" />
                     <button class="btn-solid btn-icon theme-secondary" type="submit">
-                        <svg class="bi" width="16" height="16">
-                            <use href="#search" />
-                        </svg>
+                        <img src="{% static 'images/magnifying-glass-solid.png' %}" alt="Search" width="16" height="16">
                     </button>
                 </form>
 
+                <!-- Hamburger menu -->
                 <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
                     <div class="drawer-header">
                         <a class="drawer-title" id="navbarDrawerLabel" href="#">
-                            <img src="{% static 'images/purrfect_plants_logo.png' %}" alt="logo"></a>
+                            <img id="hamburger-logo" src="{% static 'images/purrfect_plants_logo.png' %}"
+                                alt="logo"></a>
                         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
                     </div>
-                    <div class="drawer-body mb-2 md:mb-0">
-                        <ul class="nav navbar-nav me-auto">
+
+                    <!-- Hamburger menu links -->
+                    <div class="drawer-body mb-2 mb-md-0">
+                        <ul class="nav navbar-nav flex-column flex-md-row flex-nowrap gap-2 lg:ms-auto" id="navbar-links"
+                            id="navbar-links">
                             <li class="nav-item">
                                 <a class="nav-link" href="#">All products</a>
                             </li>
