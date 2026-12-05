@@ -2,6 +2,7 @@
 
 /* Base html styles */
 
+/* Navigation bar */
 /* Logos */
 #main-logo {
     height: 90px;
@@ -11,25 +12,29 @@
     height: 100px;
     width: 140px;
 }
-
 .navbar,
 .form-control,
 .btn-solid {
     background-color: white;
 }
-
 .navbar-toggler-icon,
 .btn-close {
     color: black;
-
 }
-
 #navbarDrawer {
     background-color: white;
 }
-
 .nav-link {
     color: black;
+}
+
+/* Footer */
+
+#footer-container,
+#footer-container a {
+    background-color: white;
+    color: #405E40;
+    text-decoration: none;
 }
 
 
