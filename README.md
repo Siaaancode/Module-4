@@ -805,7 +805,6 @@ As a backup, incase the GoogleFont fails to load, the font with default to monos
 - WhiteNoise, Static file serving.
 - Gunicorn, WSGI application server for Django
 
-
 ## Bootstrap used elements
 
 ## Whitenoise purpose
