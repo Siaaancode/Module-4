@@ -24,7 +24,7 @@
         <!-- Navbar logo -->
         <nav class="navbar md:navbar-expand bg-1">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">
+                <a class="navbar-brand" href="{% url 'home' %}">
                     <img id="main-logo" src="{% static 'images/purrfect_plants_logo.png' %}" alt="logo"></a>
                 <button class="btn-icon navbar-toggler order-last" type="button" data-bs-toggle="drawer"
                     data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@
                 <!-- Hamburger menu -->
                 <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
                     <div class="drawer-header">
-                        <a class="drawer-title" id="navbarDrawerLabel" href="#">
+                        <a class="drawer-title" id="navbarDrawerLabel" href="{% url 'home' %}">
                             <img id="hamburger-logo" src="{% static 'images/purrfect_plants_logo.png' %}"
                                 alt="logo"></a>
                         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
@@ -116,8 +116,8 @@
 
 
     <main>
-
-
+        {% block content %}
+        {% endblock %}
     </main>
 
 

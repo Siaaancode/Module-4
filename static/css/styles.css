@@ -1,12 +1,11 @@
 /* Import Googlefonts */
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap');
 
 /* Base html styles */
-
 /* Body */
 body {
     font-family: 'DM Serif Text', serif;
+    background-color: white;
 }
 
 /* Navigation bar */
@@ -36,7 +35,6 @@ body {
 }
 
 /* Secondary navigation */
-
 #secondary-navigation {
     padding: 20px;
 }
@@ -56,6 +54,14 @@ body {
     text-decoration: none;
 }
 
+/* Hero Banner */
+.hero-banner {
+    justify-content: center;
+}
+#hero-banner-image {
+    width: 100%;
+    object-fit: contain;
+}
 
 
 
