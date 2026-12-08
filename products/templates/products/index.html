@@ -15,109 +15,114 @@
         </div>
     </div>
 
-</main>
-<!-- Product Filter Bar -->
-<div id="filter-bar">
-    <h2>Product filters</h2>
-    <form method="GET" class="product-filter-bar">
-        <!-- Category Filter -->
-        <div class="filter-group">
+    <!-- Product Filter Bar -->
+    <div id="filter-bar">
+        <details class="filter-dropdown">
+            <summary>
+                <h2>Product filters</h2>
+            </summary>
+            <form method="GET" class="product-filter-bar">
 
-            <label for="product_type">Product type</label>
-            <select name="product_type" id="product_type">
-                <option value="">All product types</option>
-                <option value="indoor-plants">Indoor Plants</option>
-                <option value="outdoor-plants">Outdoor Plants</option>
-                <option value="accessories">Accessories</option>
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <label for="product_type">Product type:</label>
+                    <select name="product_type" id="product_type">
+                        <option value="">All product types</option>
+                        <option value="indoor-plants">Indoor Plants</option>
+                        <option value="outdoor-plants">Outdoor Plants</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <!-- Environment -->
+                <div class="filter-group">
+                    <label for="environment">Environment:</label>
+                    <select name="environment" id="environment">
+                        <option value="">All environments</option>
+                        <option value="indoor">Indoor</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="both">Indoor and outdoor</option>
+                    </select>
+                </div>
+
+                <!-- Price -->
+                <div class="filter-group">
+                    <label for="price">Price:</label>
+                    <select name="price" id="price">
+                        <option value="">All prices</option>
+                        <option value="under_10">Under £10</option>
+                        <option value="10_25">£10 - £25</option>
+                        <option value="25_50">£25 - £50</option>
+                        <option value="over_50">Over £50</option>
+                    </select>
+                </div>
+
+                <!-- Care level -->
+                <div class="filter-group">
+                    <label for="care_level">Care level:</label>
+                    <select name="care_level" id="care_level">
+                        <option value="">All care levels</option>
+                        <option value="easy">Easy care</option>
+                        <option value="moderate">Moderate care</option>
+                        <option value="difficult">Advanced care</option>
+                    </select>
+                </div>
+
+                <!-- Pet type -->
+                <div class="filter-group">
+                    <label for="pet_type">Pet type:</label>
+                    <select name="pet_type" id="pet_type">
+                        <option value="">All pets</option>
+                        <option value="cats">Suitable for cats</option>
+                        <option value="dogs">Suitable for dogs</option>
+                        <option value="both">Suitable for cats and dogs</option>
+                    </select>
+                </div>
+
+                <!-- Plant type -->
+                <div class="filter-group">
+                    <label for="plant_type">Plant type:</label>
+                    <select name="plant_type" id="plant_type">
+                        <option value="">All plant types</option>
+                        <option value="fern">Ferns</option>
+                        <option value="palm">Palms</option>
+                        <option value="succulent">Succulents</option>
+                        <option value="flowering">Flowering plants</option>
+                        <option value="foliage">Foliage plants</option>
+                    </select>
+                </div>
+
+                <!-- Plant height -->
+                <div class="filter-group">
+                    <label for="plant_height">Plant height:</label>
+                    <select name="plant_height" id="plant_height">
+                        <option value="">All heights</option>
+                        <option value="small">Under 30cm</option>
+                        <option value="medium">30cm - 60cm</option>
+                        <option value="large">60cm - 100cm</option>
+                        <option value="extra_large">Over 100cm</option>
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit">Apply filters</button>
+                    <a href="#">Clear filters</a>
+                </div>
+            </form>
+        </details>
+
+        <!-- Price Filter -->
+        <div class="sort-by">
+            <label for="sort">Sort by: </label>
+            <select name="sort" id="sort">
+                <option value="">Default</option>
+                <option value="price_ascending">Price: Low to High</option>
+                <option value="price_descending">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+                <option value="Newest arrivals">Newest arrivals</option>
             </select>
         </div>
-
-        <!-- Environment -->
-        <div class="filter-group">
-            <label for="environment">Environment</label>
-            <select name="environment" id="environment">
-                <option value="">All environments</option>
-                <option value="indoor">Indoor</option>
-                <option value="outdoor">Outdoor</option>
-                <option value="both">Indoor and outdoor</option>
-            </select>
-        </div>
-
-        <!-- Price -->
-        <div class="filter-group">
-            <label for="price">Price</label>
-            <select name="price" id="price">
-                <option value="">All prices</option>
-                <option value="under_10">Under £10</option>
-                <option value="10_25">£10 - £25</option>
-                <option value="25_50">£25 - £50</option>
-                <option value="over_50">Over £50</option>
-            </select>
-        </div>
-
-        <!-- Care level -->
-        <div class="filter-group">
-            <label for="care_level">Care level</label>
-            <select name="care_level" id="care_level">
-                <option value="">All care levels</option>
-                <option value="easy">Easy care</option>
-                <option value="moderate">Moderate care</option>
-                <option value="difficult">Advanced care</option>
-            </select>
-        </div>
-
-        <!-- Pet type -->
-        <div class="filter-group">
-            <label for="pet_type">Pet type</label>
-            <select name="pet_type" id="pet_type">
-                <option value="">All pets</option>
-                <option value="cats">Suitable for cats</option>
-                <option value="dogs">Suitable for dogs</option>
-                <option value="both">Suitable for cats and dogs</option>
-            </select>
-        </div>
-
-        <!-- Plant type -->
-        <div class="filter-group">
-            <label for="plant_type">Plant type</label>
-            <select name="plant_type" id="plant_type">
-                <option value="">All plant types</option>
-                <option value="fern">Ferns</option>
-                <option value="palm">Palms</option>
-                <option value="succulent">Succulents</option>
-                <option value="flowering">Flowering plants</option>
-                <option value="foliage">Foliage plants</option>
-            </select>
-        </div>
-
-        <!-- Plant height -->
-        <div class="filter-group">
-            <label for="plant_height">Plant height</label>
-            <select name="plant_height" id="plant_height">
-                <option value="">All heights</option>
-                <option value="small">Under 30cm</option>
-                <option value="medium">30cm - 60cm</option>
-                <option value="large">60cm - 100cm</option>
-                <option value="extra_large">Over 100cm</option>
-            </select>
-        </div>
-
-        <button type="submit">Apply filters</button>
-        <a href="#">Clear filters</a>
-    </form>
-</div>
-
-<!-- Price Filter -->
-<div class="filter-group">
-    <label for="sort">Sort by</label>
-    <select name="sort" id="sort">
-        <option value="">Default</option>
-        <option value="price_ascending">Price: Low to High</option>
-        <option value="price_descending">Price: High to Low</option>
-        <option value="name">Name: A to Z</option>
-        <option value="Newest arrivals">Newest arrivals</option>
-    </select>
-</div>
+    </div>
 </main>
 
 {% endblock %}

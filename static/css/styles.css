@@ -13,14 +13,17 @@ body {
     height: 90px;
     width: 150px;
 }
+
 #hamburger-logo {
     height: 100px;
     width: 140px;
 }
+
 .navbar-toggler-icon,
 .btn-close {
     color: black;
 }
+
 .nav-link {
     color: black;
 }
@@ -29,6 +32,7 @@ body {
 #secondary-navigation {
     padding: 20px;
 }
+
 #secondary-navigation,
 .secondary-nav-link {
     background-color: #405E40;
@@ -46,17 +50,18 @@ body {
 
 /* index.html styles */
 /* Hero Banner */
-/* Hero Banner */
 .hero-banner {
     justify-content: center;
     position: relative;
 }
+
 #hero-banner-image {
     width: 100%;
     height: auto;
     object-fit: contain;
     display: block;
 }
+
 .hero-banner-text {
     position: absolute;
     top: 50%;
@@ -65,17 +70,91 @@ body {
     text-align: left;
     z-index: 1;
 }
+
 .hero-banner h1 {
     margin-bottom: 10px;
     width: 50%;
     font-size: 1.3rem;
 }
+
 .hero-banner p {
     margin-bottom: 0;
     font-size: 0.8rem;
     width: 45%;
 }
 
+/* Filter bar */
+
+.filter-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background-color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filter-dropdown summary h2 {
+    margin: 0;
+}
+
+.filter-dropdown summary::marker {
+    content: "";
+}
+
+.filter-dropdown summary::after {
+    content: "▼";
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.filter-dropdown[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.filter-dropdown[open] summary {
+    margin-bottom: 15px;
+}
+
+.product-filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 20px;
+    max-width: 350px;
+}
+
+.filter-group {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-buttons button {
+    background-color: #405E40;
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+
+.filter-buttons a {
+    text-decoration: none;
+    color: #405E40;
+}
+
+.sort-by {
+    margin: 0 15px;
+}
 
 /* Media query: Tablets and larger (768px and up) */
 @media screen and (min-width: 768px) {
@@ -83,6 +162,7 @@ body {
     #navbar-links {
         flex-direction: row;
     }
+
     #secondary-navigation {
         gap: 50px;
     }
@@ -90,8 +170,29 @@ body {
     .hero-banner h1 {
         font-size: 3rem;
     }
+
     .hero-banner p {
         font-size: 1.5rem;
+    }
+
+    #filter-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        position: relative;
+    }
+
+    .filter-dropdown {
+        flex: 1;
+    }
+
+    .sort-by {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 20px 0 auto;
+        white-space: nowrap;
     }
 }
 
@@ -101,6 +202,7 @@ body {
     .form-control {
         width: 400px;
     }
+
     #secondary-navigation {
         gap: 150px;
     }
@@ -109,10 +211,14 @@ body {
         font-size: 4.1rem;
         margin-bottom: 30px;
     }
+
     .hero-banner p {
         font-size: 2rem;
     }
 
+    .filter-dropdown summary {
+        width: 50%;
+    }
 }
 
 /*Media query: Desktop and larger (1200px and up)*/
@@ -126,6 +232,7 @@ body {
         font-size: 6rem;
         margin-bottom: 30px;
     }
+
     .hero-banner p {
         font-size: 3rem;
     }
