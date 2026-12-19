@@ -49,7 +49,7 @@ class Product(models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     image = models.ImageField(upload_to='products/')
-    
+
     product_type = models.CharField(
         max_length=20,
         choices=ProductType.choices,
@@ -76,8 +76,6 @@ class Product(models.Model):
         help_text='Height in centimetres'
     )
 
-    safe_for_cats = models.BooleanField(default=False)
-    safe_for_dogs = models.BooleanField(default=False)
     stock_quantity = models.PositiveIntegerField(default=0)
     is_available = models.BooleanField(default=True)
 
