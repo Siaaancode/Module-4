@@ -940,6 +940,10 @@ etc. ......
 
 ......
 
+## Changes along the way
+
+1. Change of product range direction: Rather than offering plants that are safe for only cats or dogs, I decided to focus exclusively on products that are non-toxic to both. This ensures that PurrfectPlants caters to households with either or both types of pets.
+
 ## Final screenshots of finished website
 ### Mobile and smaller screens (under 768px)
 
