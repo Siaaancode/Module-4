@@ -104,7 +104,7 @@ body {
 }
 
 .filter-dropdown summary::after {
-    content: "▼";
+    content: "\25BC";
     font-size: 12px;
     margin-left: auto;
 }

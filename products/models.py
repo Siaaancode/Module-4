@@ -24,12 +24,24 @@ class Product(models.Model):
     class Environment(models.TextChoices):
         INDOOR = 'indoor', 'Indoor'
         OUTDOOR = 'outdoor', 'Outdoor'
-        BOTH = 'both', 'Indoor and outdoor'
 
     class CareLevel(models.TextChoices):
         EASY = 'easy', 'Easy'
         MODERATE = 'moderate', 'Moderate'
         ADVANCE = 'advance', 'Advance'
+
+    class WateringRequirement(models.TextChoices):
+        VERY_LOW = 'very_low', 'Very low'
+        LOW = 'low', 'Low'
+        MODERATE = 'moderate', 'Moderate'
+        HIGH = 'high', 'High'
+        VERY_HIGH = 'very_high', 'Very high'
+
+    class LightRequirement(models.TextChoices):
+        LOW = 'low', 'Low light'
+        PARTIAL_SHADE = 'partial_shade', 'Partial shade'
+        BRIGHT_INDIRECT = 'bright_indirect', 'Bright indirect light'
+        DIRECT = 'direct', 'Direct sunlight'
 
     class PlantType(models.TextChoices):
         FERN = 'fern', 'Fern'
@@ -49,7 +61,7 @@ class Product(models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     image = models.ImageField(upload_to='products/')
-
+    
     product_type = models.CharField(
         max_length=20,
         choices=ProductType.choices,
@@ -58,12 +70,22 @@ class Product(models.Model):
     environment = models.CharField(
         max_length=10,
         choices=Environment.choices,
-        default=Environment.BOTH
+        default=Environment
     )
     care_level = models.CharField(
         max_length=10,
         choices=CareLevel.choices,
         default =CareLevel.EASY
+    )
+    light_requirement = models.CharField(
+        max_length=20,
+        choices=LightRequirement.choices,
+        default=LightRequirement.BRIGHT_INDIRECT
+    )
+    watering_requirement = models.CharField(
+        max_length=20,
+        choices=WateringRequirement.choices,
+        default=WateringRequirement.MODERATE
     )
     plant_type = models.CharField(
         max_length=20,
