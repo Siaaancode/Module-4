@@ -137,16 +137,49 @@
         </div>
     </div>
 
-    <!-- Product cards -->
-    <section class="card" style="max-width: 320px">
-        <img src="..." class="card-img-top" alt="...">
-        <div class="card-body">
-            <h4 class="card-title">Card title</h4>
-            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
-                content.</p>
-            <a href="#" class="btn-solid theme-primary">Go somewhere</a>
-        </div>
-    </section>
-</main>
 
-{% endblock %}
+    <!-- Product cards -->
+    <div class="container">
+        <div class="row g-4">
+
+            {% for product in products %}
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <section class="card h-100" style="max-width: 320px">
+
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">
+                            {{ product.name }}
+                        </h4>
+
+                        <p class="card-text">
+                            {{ product.description }}
+                        </p>
+
+                        <p class="card-text">
+                            £{{ product.price }}
+                        </p>
+
+                        <a href="{% url 'product_detail' product.slug %}" class="btn-solid theme-primary">
+                            View product
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            {% empty %}
+
+            <p>No products are currently available.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endblock %}

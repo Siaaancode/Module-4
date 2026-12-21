@@ -60,7 +60,11 @@ class Product(models.Model):
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    image = models.ImageField(upload_to='products/')
+    image = models.ImageField(
+        upload_to='products/',
+        blank=False,
+        null=False
+    )
     
     product_type = models.CharField(
         max_length=20,
