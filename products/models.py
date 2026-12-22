@@ -104,6 +104,7 @@ class Product(models.Model):
 
     stock_quantity = models.PositiveIntegerField(default=0)
     is_available = models.BooleanField(default=True)
+    featured = models.BooleanField(default=False)
 
     class Meta:
         ordering = ['name']

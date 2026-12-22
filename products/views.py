@@ -5,11 +5,13 @@ from .models import Product
 # Create your views here.
 
 def index(request):
-    products = Product.objects.all()
+    products = Product.objects.filter(featured=True)[:6]
 
-    return render(request, 'products/index.html', {
-        'products': products
-    })
+    context = {
+        'products': products,
+    }
+
+    return render(request, 'products/index.html', context)
 
 
 def product_detail(request, slug):
