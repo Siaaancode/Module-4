@@ -50,6 +50,18 @@ class Product(models.Model):
         FLOWERING = 'flowering', 'Flowering plant'
         FOLIAGE = 'foliage', 'Foliage plant'
 
+    class PlantHeight(models.TextChoices):
+        SMALL = 'small', 'Small'
+        MEDIUM = 'medium', 'Medium'
+        LARGE = 'large', 'Large'
+        EXTRA_LARGE = 'extra_large', 'Extra_large'
+
+    class Price(models.TextChoices):
+        UNDER_10 = 'under_10', 'Under_10'
+        BETWEEN_10_25 = '10_25', '10_25'
+        BETWEEN_125_50 = '25_50', '25_50'
+        OVER_50 = 'over_50', 'Over_50'
+
     category = models.ForeignKey(
         Category,
         on_delete=models.CASCADE,
@@ -59,7 +71,8 @@ class Product(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField()
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+
     image = models.ImageField(
         upload_to='products/',
         blank=False,

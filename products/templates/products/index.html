@@ -30,8 +30,7 @@
                     <label for="product_type">Product type:</label>
                     <select name="product_type" id="product_type">
                         <option value="">All product types</option>
-                        <option value="indoor-plants">Indoor Plants</option>
-                        <option value="outdoor-plants">Outdoor Plants</option>
+                        <option value="plant">Plant</option>
                         <option value="accessories">Accessories</option>
                     </select>
                 </div>
@@ -51,10 +50,10 @@
                     <label for="price">Price:</label>
                     <select name="price" id="price">
                         <option value="">All prices</option>
-                        <option value="under_10">Under £10</option>
-                        <option value="10_25">£10 - £25</option>
-                        <option value="25_50">£25 - £50</option>
-                        <option value="over_50">Over £50</option>
+                        <option value="under_10" {% if request.GET.price == 'under_10' %}selected{% endif %}>Under £10</option>
+                        <option value="10_25" {% if request.GET.price == '10_25' %}selected{% endif %}>£10 - £25</option>
+                        <option value="25_50" {% if request.GET.price == '25_50' %}selected{% endif %}>£25 - £50</option>
+                        <option value="over_50" {% if request.GET.price == 'over_50' %}selected{% endif %}>Over £50</option>
                     </select>
                 </div>
 
