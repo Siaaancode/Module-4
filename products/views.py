@@ -77,7 +77,7 @@ def products_list(request):
         'products': products,
     })
 
-def product_detail(request, slug):
+def product_details(request, slug):
     product = get_object_or_404(Product, slug=slug)
 
     return render(request, 'products/product_details.html', {
