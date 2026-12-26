@@ -7,9 +7,9 @@
 
 <section class="container my-5">
 
-    <h1>Shop All Plants</h1>
+    <h1 class="main-h2">Shop All Plants</h1>
 
-    <p>Explore our collection of pet-friendly plants.</p>
+    <p id="shop-all-p">Explore our collection of pet-friendly plants.</p>
 
     <!-- Product filters -->
     <div id="filter-bar">
@@ -233,7 +233,7 @@
     <!-- Product cards -->
     <div class="cards-container">
 
-        <div class="row g-4 justify-content-center">
+        <div class="row g-4 justify-content-center featured-products">
 
             {% for product in products %}
 
@@ -257,7 +257,7 @@
                             £{{ product.price }}
                         </p>
 
-                        <a href="{% url 'product_details' product.slug %}" class="btn-solid theme-primary">
+                        <a href="{% url 'product_details' product.slug %}" class="btn-solid theme-primary" id="view-product-btn">
                             View product
                         </a>
 
