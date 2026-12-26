@@ -218,6 +218,12 @@ body {
     .filter-dropdown summary {
         width: 50%;
     }
+    .featured-products {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
 }
 
 /*Media query: Desktop and larger (1200px and up)*/
@@ -229,5 +235,11 @@ body {
     }
     .hero-banner p {
         font-size: 3rem;
+    }
+    .featured-products {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 }

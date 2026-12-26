@@ -5,7 +5,7 @@ from .models import Product
 # Create your views here.
 
 def index(request):
-    products = Product.objects.filter(featured=True)[:6]
+    products = Product.objects.filter(featured=True)[:8]
 
     context = {
         'products': products,
