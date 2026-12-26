@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | PurrfectPlants{% endblock %}
+
+{% block content %}
+
+<section class="container my-5">
+
+    <div class="row g-4 align-items-start">
+
+        <!-- Product image -->
+        <div class="col-12 col-md-6">
+
+            <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+
+        </div>
+
+        <!-- Product information -->
+        <div class="col-12 col-md-6">
+
+            <h1>{{ product.name }}</h1>
+
+            <h3>£{{ product.price }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <hr>
+
+            <h4>Plant information</h4>
+
+            <p>
+                <strong>Plant type:</strong>
+                {{ product.get_plant_type_display }}
+            </p>
+
+            <p>
+                <strong>Environment:</strong>
+                {{ product.get_environment_display }}
+            </p>
+
+            <p>
+                <strong>Care level:</strong>
+                {{ product.get_care_level_display }}
+            </p>
+
+            <p>
+                <strong>Light requirement:</strong>
+                {{ product.get_light_requirement_display }}
+            </p>
+
+            <p>
+                <strong>Watering requirement:</strong>
+                {{ product.get_watering_requirement_display }}
+            </p>
+
+            <p>
+                <strong>Plant height:</strong>
+                {{ product.get_plant_height_display }}
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>Pet safety:</strong>
+                Safe for cats and dogs
+            </p>
+
+            <p>
+                <strong>Stock available:</strong>
+                {{ product.stock_quantity }}
+            </p>
+
+            <a href="{% url 'products_list' %}" class="btn-solid theme-primary">
+                Continue shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

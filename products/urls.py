@@ -20,5 +20,6 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='home'),
+    path('products/', views.products_list, name='products_list'),
     path('product/<slug:slug>/', views.product_detail, name='product_detail'),
 ]

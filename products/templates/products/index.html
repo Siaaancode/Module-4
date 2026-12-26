@@ -15,157 +15,63 @@
         </div>
     </div>
 
-    <h2 id="all-products-h2"> All Products</h2>
+    <h2 id="our-products-h2"> Our Products</h2>
 
-    <!-- Product Filter Bar -->
-    <div id="filter-bar">
-        <details class="filter-dropdown">
-            <summary>
-                <h2>Product filters</h2>
-            </summary>
-            <form method="GET" class="product-filter-bar">
+    <!-- Featured products -->
+    <section class="container my-5">
 
-                <!-- Category Filter -->
-                <div class="filter-group">
-                    <label for="product_type">Product type:</label>
-                    <select name="product_type" id="product_type">
-                        <option value="">All product types</option>
-                        <option value="plant">Plant</option>
-                        <option value="accessories">Accessories</option>
-                    </select>
-                </div>
+        <h2>Featured plants</h2>
 
-                <!-- Environment -->
-                <div class="filter-group">
-                    <label for="environment">Environment:</label>
-                    <select name="environment" id="environment">
-                        <option value="">All environments</option>
-                        <option value="indoor">Indoor</option>
-                        <option value="outdoor">Outdoor</option>
-                    </select>
-                </div>
+        <p>Explore some of our favourite pet-friendly plants.</p>
 
-                <!-- Price -->
-                <div class="filter-group">
-                    <label for="price">Price:</label>
-                    <select name="price" id="price">
-                        <option value="">All prices</option>
-                        <option value="under_10" {% if request.GET.price == 'under_10' %}selected{% endif %}>Under £10</option>
-                        <option value="10_25" {% if request.GET.price == '10_25' %}selected{% endif %}>£10 - £25</option>
-                        <option value="25_50" {% if request.GET.price == '25_50' %}selected{% endif %}>£25 - £50</option>
-                        <option value="over_50" {% if request.GET.price == 'over_50' %}selected{% endif %}>Over £50</option>
-                    </select>
-                </div>
-
-                <!-- Care level -->
-                <div class="filter-group">
-                    <label for="care_level">Care level:</label>
-                    <select name="care_level" id="care_level">
-                        <option value="">All care levels</option>
-                        <option value="easy">Easy care</option>
-                        <option value="moderate">Moderate care</option>
-                        <option value="advance">Advanced care</option>
-                    </select>
-                </div>
-
-                <!-- light requirement -->
-                <div class="filter-group">
-                    <label for="light_requirement">Light requirement:</label>
-                    <select name="light_requirement" id="light_requirement">
-                        <option value="">All light requirements</option>
-                        <option value="low">Low light</option>
-                        <option value="partical_shade">Partial shade</option>
-                        <option value="bright_indirect">Bright indirect light</option>
-                        <option value="direct">Direct sunlight</option>
-                    </select>
-                </div>
-
-                <!-- Watering requirement -->
-                <div class="filter-group">
-                    <label for="watering_requirement">Watering requirement:</label>
-                    <select name="watering_requirement" id="watering_requirement">
-                        <option value="">All watering requirement</option>
-                        <option value="low">Low</option>
-                        <option value="very_low">Very Low</option>
-                        <option value="moderate">Moderate</option>
-                        <option value="high">High</option>
-                        <option value="very_high">Very High</option>
-                    </select>
-                </div>
-
-                <!-- Plant type -->
-                <div class="filter-group">
-                    <label for="plant_type">Plant type:</label>
-                    <select name="plant_type" id="plant_type">
-                        <option value="">All plant types</option>
-                        <option value="fern">Ferns</option>
-                        <option value="palm">Palms</option>
-                        <option value="succulent">Succulents</option>
-                        <option value="flowering">Flowering plants</option>
-                        <option value="foliage">Foliage plants</option>
-                    </select>
-                </div>
-
-                <!-- Plant height -->
-                <div class="filter-group">
-                    <label for="plant_height">Plant height:</label>
-                    <select name="plant_height" id="plant_height">
-                        <option value="">All heights</option>
-                        <option value="small">Under 30cm</option>
-                        <option value="medium">30cm - 60cm</option>
-                        <option value="large">60cm - 100cm</option>
-                        <option value="extra_large">Over 100cm</option>
-                    </select>
-                </div>
-
-                <div class="filter-buttons">
-                    <button type="submit">Apply filters</button>
-                    <a href="#">Clear filters</a>
-                </div>
-            </form>
-        </details>
-
-        <!-- Price Filter -->
-        <div class="sort-by">
-            <label for="sort">Sort by: </label>
-            <select name="sort" id="sort">
-                <option value="">Default</option>
-                <option value="price_ascending">Price: Low to High</option>
-                <option value="price_descending">Price: High to Low</option>
-                <option value="name">Name: A to Z</option>
-                <option value="Newest arrivals">Newest arrivals</option>
-            </select>
-        </div>
-    </div>
-
-    <!-- Product cards -->
-    <div class="cards-container">
-        <div class="row g-4 justify-content-center">
+        <div class="row g-4 justify-content-center featured-products">
 
             {% for product in products %}
 
-            <div class="col-12 col-sm-6 col-lg-4">
+            <div>
+
                 <section class="card h-100 mx-auto" style="max-width: 320px">
-                    <img src="{{ product.image.url }}" class="card-img-top" style="max-width: 320px; max-height: 360px" alt="{{ product.name }}">
+
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+
                     <div class="card-body">
-                        <h4 class="card-title">
+
+                        <h3 class="card-title">
                             {{ product.name }}
-                        </h4>
+                        </h3>
+
                         <p class="card-text">
                             {{ product.description }}
                         </p>
+
                         <p class="card-text">
                             £{{ product.price }}
                         </p>
-                        <a href="{% url 'product_detail' product.slug %}" class="btn-solid theme-primary">
+
+                        <a href="{% url 'product_detail' product.slug %}" class="btn-solid theme-primary" id="view-product-btn">
                             View product
                         </a>
+
                     </div>
+
                 </section>
+
             </div>
+
             {% empty %}
-            <p>No products are currently available.</p>
+
+            <p>No featured products are currently available.</p>
+
             {% endfor %}
+
         </div>
-    </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'products_list' %}" class="btn-solid theme-primary" id="view-product-btn">
+                View all plants
+            </a>
+        </div>
+
+    </section>
+
     {% endblock %}

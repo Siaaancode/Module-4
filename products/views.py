@@ -13,7 +13,7 @@ def index(request):
 
     return render(request, 'products/index.html', context)
 
-def product_list(request):
+def products_list(request):
     products = Product.objects.all()
 
     # Price filter
@@ -32,7 +32,6 @@ def product_list(request):
         products = products.filter(price__gt=50)
 
     # Plant height filter
-
     plant_height = request.GET.get('plant_height')
     if plant_height:
         products = products.filter(plant_height=plant_height)
@@ -62,7 +61,19 @@ def product_list(request):
     if watering_requirement:
         products = products.filter(watering_requirement=watering_requirement)
 
-    return render(request, 'products/product_list.html', {
+    # Sorting
+    sort = request.GET.get('sort')
+
+    if sort == 'price_ascending':
+        products = products.order_by('price')
+    elif sort == 'price_descending':
+        products = products.order_by('-price')
+    elif sort == 'name':
+        products = products.order_by('name')
+    elif sort == 'newest':
+        products = products.order_by('-created_at')
+
+    return render(request, 'products/products_list.html', {
         'products': products,
     })
 
