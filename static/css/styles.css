@@ -83,7 +83,7 @@ body {
 }
 
 /* Product card */
-#view-product-btn {
+.btn-solid {
     background-color: #405E40;
 } 
 
@@ -222,8 +222,13 @@ body {
     }
 
     /* Product_details.html */
-    .img-fluid {
-        max-width: 50%;
+    .main-product-details {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+    .product-information {
+        text-align: end;
     }
 }
 
