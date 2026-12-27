@@ -109,7 +109,9 @@ class Product(models.Model):
         choices=PlantType.choices,
         blank=True
     )
-    plant_height = models.PositiveIntegerField(
+    plant_height = models.CharField(
+        max_length=20,
+        choices=PlantHeight.choices,
         null=True,
         blank=True,
         help_text='Height in centimetres'
