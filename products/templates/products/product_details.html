@@ -10,51 +10,57 @@
     <div class="row g-4 align-items-start">
 
         <!-- Product image -->
-        <div class="col-12 col-md-6">
+        <div>
 
             <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
 
         </div>
 
         <!-- Product information -->
-        <div class="col-12 col-md-6">
+        <div class="product-information">
 
             <h1>{{ product.name }}</h1>
 
-            <h3>£{{ product.price }}</h3>
+            <h2>£{{ product.price }}</h2>
 
             <p>{{ product.description }}</p>
 
             <hr>
 
-            <h4>Plant information</h4>
+            <h3>Plant information</h3>
 
             <p>
+                <i class="fa-brands fa-pagelines" style="color: #405e40;"></i>
                 <strong>Plant type:</strong>
                 {{ product.get_plant_type_display }}
             </p>
 
             <p>
+                <i class="fa-solid fa-earth-americas" style="color: #405e40;"></i>
                 <strong>Environment:</strong>
                 {{ product.get_environment_display }}
             </p>
 
             <p>
+                <i class="fa-solid fa-hand-holding-heart" style="color: #405e40;"></i>
                 <strong>Care level:</strong>
                 {{ product.get_care_level_display }}
             </p>
 
             <p>
+                <i class="fa-solid fa-sun" style="color: #405e40;"></i>
                 <strong>Light requirement:</strong>
                 {{ product.get_light_requirement_display }}
             </p>
 
             <p>
+                <i class="fa-solid fa-droplet" style="color: #405e40;"></i>
                 <strong>Watering requirement:</strong>
                 {{ product.get_watering_requirement_display }}
             </p>
 
             <p>
+                <i class="fa-solid fa-ruler-vertical" style="color: #405e40;"></i>
                 <strong>Plant height:</strong>
                 {{ product.get_plant_height_display }}
             </p>
@@ -62,16 +68,11 @@
             <hr>
 
             <p>
-                <strong>Pet safety:</strong>
-                Safe for cats and dogs
-            </p>
-
-            <p>
                 <strong>Stock available:</strong>
                 {{ product.stock_quantity }}
             </p>
 
-            <a href="{% url 'products_list' %}" class="btn-solid theme-primary">
+            <a href="{% url 'products_list' %}" class="btn-solid theme-primary" id="view-product-btn">
                 Continue shopping
             </a>
 
@@ -80,5 +81,8 @@
     </div>
 
 </section>
+
+<!-- FontAwesome icons -->
+<script src="https://kit.fontawesome.com/96c9e4341c.js" crossorigin="anonymous"></script>
 
 {% endblock %}

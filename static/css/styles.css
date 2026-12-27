@@ -152,6 +152,11 @@ body {
     text-align: center;
 }
 
+/* Product_details.html */
+.img-fluid {
+    border-radius: 50px;
+}
+
 /* Media query: Tablets and larger (768px and up) */
 @media screen and (min-width: 768px) {
 
@@ -214,6 +219,11 @@ body {
 
     .cards-container {
         margin-top: 20px;
+    }
+
+    /* Product_details.html */
+    .img-fluid {
+        max-width: 50%;
     }
 }
 
