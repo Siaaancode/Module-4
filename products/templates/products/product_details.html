@@ -26,6 +26,22 @@
 
                 <p>{{ product.description }}</p>
 
+                <form method="POST" action="{% url 'add_to_basket' product.id %}" class="basket-form">
+                    {% csrf_token %}
+
+                    <button type="submit" class="add-to-basket-btn">Add to basket</button>
+
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn minus-btn" aria-label="Decrease quantity">-</button>
+
+                        <input type="number" name="quantity" class="quantity-input" value="1" min="1"
+                            aria-label="Product quantity">
+
+                        <button type="button" class="quantity-btn plus-btn" aria-label="Increase quantity">+</button>
+
+                    </div>
+                </form>
+
             </div>
         </div>
 

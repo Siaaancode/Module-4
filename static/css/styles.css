@@ -156,6 +156,12 @@ body {
 .img-fluid {
     border-radius: 50px;
 }
+.product-information h1 {
+    margin-top: 20px;
+}
+.product-information p {
+    margin-bottom: 0;
+}
 
 /* Media query: Tablets and larger (768px and up) */
 @media screen and (min-width: 768px) {
@@ -261,6 +267,11 @@ body {
     /* Products_list.html */
     .filter-dropdown summary {
         width: 50%;
+    }
+
+    /* Product_details.html */
+    .product-information p {
+        font-size: 1.3rem;
     }
 }
 
