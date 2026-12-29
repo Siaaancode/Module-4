@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Basket | PurrfectPlants{% endblock %}
+
+{% block content %}
+
+<section class="basket-container">
+
+    <h1 class="basket-h1">My Basket</h1>
+
+    {% if basket_items %}
+
+    {% for item in basket_items %}
+
+    <div class="basket-item">
+        <div class="basket-item-details">
+
+            <h2 class="basket-product-name">{{ item.product.name }} |</h2>
+
+            <form method="POST" action="{% url 'update_basket' item.product.id %}">
+
+                {% csrf_token %}
+
+                <label for="quantity-{{ item.product.id }}">
+                    Quantity:
+                </label>
+
+                <input type="number" id="quantity-{{ item.product.id }}" name="quantity" value="{{ item.quantity }}"
+                    min="1">
+
+                <button class="btn-solid" type="submit">
+                    Update
+                </button>
+
+            </form>
+
+            <p class="product-total-price">£{{ item.item_total|floatformat:2 }}</p>
+
+            <form method="POST" action="{% url 'remove_from_basket' item.product.id %}">
+
+                {% csrf_token %}
+
+                <button class="btn-solid" type="submit">
+                    Remove
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% endfor %}
+
+    <div class="basket-total">
+
+        <hr>
+
+        <h2>Basket total: £{{ basket_total|floatformat:2 }}</h2>
+
+        <div class="basket-total-buttons">
+            <a href="{% url 'products_list' %}">
+                Continue shopping
+            </a>
+
+            <a href="#">Proceed to payment</a>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <p>Your basket is currently empty.</p>
+
+    <a href="{% url 'products_list' %}">
+        Start shopping
+    </a>
+
+    {% endif %}
+
+    <section class="container my-5">
+
+        <h2>More you'll love</h2>
+
+        <div class="row g-4 justify-content-center featured-products">
+
+            {% for product in products %}
+
+            <div>
+
+                <section class="card h-100 mx-auto" style="max-width: 320px">
+
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+
+                    <div class="card-body">
+
+                        <p class="card-text">
+                            £{{ product.price }}
+                        </p>
+
+                        <a href="{% url 'product_details' product.slug %}" class="btn-solid theme-primary"
+                            id="view-product-btn">
+                            View product
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            {% empty %}
+
+            <p>No featured products are currently available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
